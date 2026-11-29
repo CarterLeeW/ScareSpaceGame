@@ -33,6 +33,6 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Collectable")
 	FDataTableRowHandle CollectableItemRow;
 
-	UPROPERTY(EditDefaultsOnly, Category = "Collectable")
+	UPROPERTY(EditAnywhere, Category = "Collectable")
 	ECollectableType CollectableType = ECollectableType::Inventory;
 };
