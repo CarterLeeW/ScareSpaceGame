@@ -2,7 +2,8 @@
 
 #include "Interaction/CollectableComponent.h"
 #include "Interaction/InteractorComponent.h"
-#include "Inventory/InventoryComponent.h"
+//#include "Inventory/InventoryComponent.h"
+#include "Inventory/QuickInventoryComponent.h"
 #include "Journal/JournalComponent.h"
 #include "Logging/ScareSpaceLogs.h"
 
@@ -20,9 +21,10 @@ bool UCollectableComponent::BeginInteraction(UInteractorComponent* Interactor)
 
 	bool bSuccessfullyCollected = false;
 
+	// TODO: This component should not have to know what kind of inventory is being used right?
 	if (CollectableType == ECollectableType::Inventory)
 	{
-		if (UInventoryComponent* InventoryComp = Interactor->GetInventoryComponent())
+		if (UQuickInventoryComponent* InventoryComp = Interactor->GetQuickInventoryComponent())
 		{
 			bSuccessfullyCollected = InventoryComp->AddItemToInventory(CollectableItemRow);
 		}

@@ -11,7 +11,8 @@ class UInputMappingContext;
 class UInputAction;
 class UInteractableComponent;
 class UPhysicsHandleComponent;
-class UInventoryComponent;
+//class UInventoryComponent;
+class UQuickInventoryComponent;
 class UJournalComponent;
 class APlayerController;
 class ACharacter;
@@ -74,7 +75,8 @@ public:
 	// Accessors for interactable components
 	APlayerController* GetPlayerController() const { return ThisController; }
 	ACharacter* GetCharacterOwner() const { return ThisCharacter; }
-	UInventoryComponent* GetInventoryComponent() const { return InventoryComponent; }
+	//UInventoryComponent* GetInventoryComponent() const { return InventoryComponent; }
+	UQuickInventoryComponent* GetQuickInventoryComponent() const { return QuickInventoryComponent; }
 	UJournalComponent* GetJournalComponent() const { return JournalComponent; }
 	UPhysicsHandleComponent* GetPhysicsHandle() const { return PhysicsHandle; }
 	const FHitResult& GetReachableTargetHitResult() const { return ReachableTargetHitResult; }
@@ -109,7 +111,8 @@ private:
 
 	TObjectPtr<APlayerController> ThisController;
 	TObjectPtr<ACharacter> ThisCharacter;
-	TObjectPtr<UInventoryComponent> InventoryComponent;
+	//TObjectPtr<UInventoryComponent> InventoryComponent;
+	TObjectPtr<UQuickInventoryComponent> QuickInventoryComponent;
 	TObjectPtr<UJournalComponent> JournalComponent;
 	TObjectPtr<UPhysicsHandleComponent> PhysicsHandle;
 

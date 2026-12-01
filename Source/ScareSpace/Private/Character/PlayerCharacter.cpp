@@ -13,7 +13,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Interaction/InteractorComponent.h"
 #include "PhysicsEngine/PhysicsHandleComponent.h"
-#include "Inventory/InventoryComponent.h"
+#include "Inventory/QuickInventoryComponent.h"
 #include "Journal/JournalComponent.h"
 #include "Gameplay/SimpleFlashlightComponent.h"
 
@@ -50,7 +50,8 @@ APlayerCharacter::APlayerCharacter()
 	PhysicsHandleComponent = CreateDefaultSubobject<UPhysicsHandleComponent>(TEXT("PhysicsHandleComponent"));
 
 	// Inventory Component
-	InventoryComponent = CreateDefaultSubobject<UInventoryComponent>(TEXT("InventoryComponent"));
+	//InventoryComponent = CreateDefaultSubobject<UInventoryComponent>(TEXT("InventoryComponent"));
+	InventoryComponent = CreateDefaultSubobject<UQuickInventoryComponent>(TEXT("InventoryComponent"));
 
 	// Journal Component
 	JournalComponent = CreateDefaultSubobject<UJournalComponent>(TEXT("JournalComponent"));

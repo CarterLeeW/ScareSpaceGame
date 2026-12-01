@@ -8,7 +8,8 @@
 #include "EnhancedInputSubsystems.h"
 #include "PhysicsEngine/PhysicsHandleComponent.h"
 #include "Logging/ScareSpaceLogs.h"
-#include "Inventory/InventoryComponent.h"
+//#include "Inventory/InventoryComponent.h"
+#include "Inventory/QuickInventoryComponent.h"
 #include "Journal/JournalComponent.h"
 #include "InputActionValue.h"
 #include "ItemStructs.h"
@@ -28,9 +29,12 @@ void UInteractorComponent::BeginPlay()
 	ThisController = Cast<APlayerController>(ThisCharacter->GetController());
 	checkf(ThisController, TEXT("InteractorComponent must be attached to a Character with a PlayerController!"));
 
-	InventoryComponent = ThisCharacter->FindComponentByClass<UInventoryComponent>();
-	checkf(InventoryComponent, TEXT("InteractorComponent requires an InventoryComponent on the Character!"));
-	InventoryComponent->OnItemSelected.AddDynamic(this, &UInteractorComponent::HandleOnItemSelected);
+	//InventoryComponent = ThisCharacter->FindComponentByClass<UInventoryComponent>();
+	//checkf(InventoryComponent, TEXT("InteractorComponent requires an InventoryComponent on the Character!"));
+	//InventoryComponent->OnItemSelected.AddDynamic(this, &UInteractorComponent::HandleOnItemSelected);
+	QuickInventoryComponent = ThisCharacter->FindComponentByClass<UQuickInventoryComponent>();
+	checkf(QuickInventoryComponent, TEXT("InteractorComponent requires a QuickInventoryComponent on the Character!"));
+	QuickInventoryComponent->OnItemSelected.AddDynamic(this, &UInteractorComponent::HandleOnItemSelected);
 
 	JournalComponent = ThisCharacter->FindComponentByClass<UJournalComponent>();
 	PhysicsHandle = GetOwner()->FindComponentByClass<UPhysicsHandleComponent>();
@@ -125,7 +129,7 @@ void UInteractorComponent::BeginInteraction()
 		{
 			if (Target->TryInteractWithItem(ActiveHeldItemRow, this))
 			{
-				InventoryComponent->ConsumeItem(ActiveHeldItemRow);
+				/*InventoryComponent->ConsumeItem(ActiveHeldItemRow);*/
 				StopHoldingItem();
 			}
 			return;

@@ -14,7 +14,7 @@ class UInputMappingContext;
 class UInteractorComponent;
 class UPhysicsHandleComponent;
 struct FInputActionValue;
-class UInventoryComponent;
+class UQuickInventoryComponent;
 class UJournalComponent;
 class USimpleFlashlightComponent;
 
@@ -38,8 +38,6 @@ public:
 	UInteractorComponent* GetInteractorComponent() const { return InteractorComponent; }
 	// Returns PhysicsHandleComponent
 	UPhysicsHandleComponent* GetPhysicsHandleComponent() const { return PhysicsHandleComponent; }
-	// Returns InventoryComponent
-	UInventoryComponent* GetInventoryComponent() const { return InventoryComponent; }
 	// Returns JournalComponent
 	UJournalComponent* GetJournalComponent() const { return JournalComponent; }
 
@@ -65,7 +63,7 @@ protected:
 
 	// Inventory Component
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Inventory")
-	TObjectPtr<UInventoryComponent> InventoryComponent;
+	TObjectPtr<UQuickInventoryComponent> InventoryComponent;
 
 	// Journal Component
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Journal")
