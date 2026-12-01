@@ -22,6 +22,9 @@ struct FItemDataInventory : public FTableRowBase
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item Cosmetic")
 	TObjectPtr<UTexture2D> ItemIcon;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item Use")
+	bool bConsumeOnUse = false;
 };
 
 UENUM(BlueprintType)

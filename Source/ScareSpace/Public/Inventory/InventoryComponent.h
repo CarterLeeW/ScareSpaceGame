@@ -13,7 +13,7 @@ class UUserWidget;
 class AMainPlayerController;
 struct FItemDataInventory;
 
-// Define the event signature. It will send the complete set of item names.
+// It will send the complete set of item names.
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnInventoryUpdatedSignature, const TArray<FDataTableRowHandle>&, NewItemSet);
 // This event will be used for when an item is selected in the inventory widget. It will send the name of the selected item.
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnItemSelected, FDataTableRowHandle, SelectedItem);
