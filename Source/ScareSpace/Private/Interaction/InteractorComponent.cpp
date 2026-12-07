@@ -129,8 +129,14 @@ void UInteractorComponent::BeginInteraction()
 		{
 			if (Target->TryInteractWithItem(ActiveHeldItemRow, this))
 			{
-				/*InventoryComponent->ConsumeItem(ActiveHeldItemRow);*/
-				StopHoldingItem();
+				FItemDataInventory ItemData;
+				QuickInventoryComponent->GetItemData(ActiveHeldItemRow, ItemData);
+				if (ItemData.bConsumeOnUse)
+				{
+					QuickInventoryComponent->ConsumeItem(ActiveHeldItemRow);
+					StopHoldingItem();
+				}
+				// If it isn't consumed, we can still hold onto it and use it again
 			}
 			return;
 		}
@@ -199,7 +205,7 @@ void UInteractorComponent::ProcessLateralOffset(const FInputActionValue& Value)
 	}
 }
 
-void UInteractorComponent::HandleOnItemSelected(FDataTableRowHandle SelectedItemRow)
+void UInteractorComponent::HandleOnItemSelected(FDataTableRowHandle SelectedItemRow, int32 Slot)
 {
 	ActiveHeldItemRow = SelectedItemRow;
 	CachedActiveItemIcon = nullptr;

@@ -14,7 +14,7 @@ class AMainPlayerController;
 struct FItemDataInventory;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnQuickInventoryUpdated, const TArray<FDataTableRowHandle>&, NewItems);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnQuickInventoryItemSelected, FDataTableRowHandle, SelectedItem);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnQuickInventoryItemSelected, FDataTableRowHandle, SelectedItem, int32, Slot);
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class SCARESPACE_API UQuickInventoryComponent : public UActorComponent
@@ -27,6 +27,14 @@ public:
 	// Inventory Mapping Context during gameplay
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> InventoryGameplayContext;
+
+	// Select item action
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputAction> SelectInventoryItemAction;
+
+	// Select item function
+	UFUNCTION()
+	void SelectInventorySlot(const FInputActionValue& Value);
 
 	UFUNCTION(BlueprintCallable, Category = "Inventory")
 	bool AddItemToInventory(FDataTableRowHandle CollectableItemRow);

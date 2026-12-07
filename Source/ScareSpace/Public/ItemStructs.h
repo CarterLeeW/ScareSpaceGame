@@ -24,7 +24,7 @@ struct FItemDataInventory : public FTableRowBase
 	TObjectPtr<UTexture2D> ItemIcon;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item Use")
-	bool bConsumeOnUse = false;
+	bool bConsumeOnUse = true;
 };
 
 UENUM(BlueprintType)

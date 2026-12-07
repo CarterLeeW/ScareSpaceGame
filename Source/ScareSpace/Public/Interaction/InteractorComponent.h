@@ -95,7 +95,7 @@ protected:
 	void ProcessLateralOffset(const FInputActionValue& Value);
 
 	UFUNCTION()
-	void HandleOnItemSelected(FDataTableRowHandle SelectedItemRow);
+	void HandleOnItemSelected(FDataTableRowHandle SelectedItemRow, int32 Slot);
 
 private:
 	void ArmsLengthTrace();

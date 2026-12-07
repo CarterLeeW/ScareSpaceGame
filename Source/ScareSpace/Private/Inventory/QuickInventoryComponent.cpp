@@ -2,6 +2,7 @@
 
 
 #include "Inventory/QuickInventoryComponent.h"
+#include "Interaction/InteractorComponent.h"
 #include "GameFramework/Character.h"
 #include "Controller/MainPlayerController.h"
 #include "EnhancedInputComponent.h"
@@ -34,10 +35,23 @@ void UQuickInventoryComponent::BeginPlay()
 	}
 	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(ThisController->InputComponent))
 	{
-		
+		EnhancedInputComponent->BindAction(SelectInventoryItemAction, ETriggerEvent::Started, this, &UQuickInventoryComponent::SelectInventorySlot);
 	}
 	// Create the inventory widget
 	InventoryWidgetInstance = CreateWidget<UUserWidget>(GetWorld(), InventoryWidgetClass);
+	InventoryWidgetInstance->AddToViewport(0);
+}
+
+void UQuickInventoryComponent::SelectInventorySlot(const FInputActionValue& Value)
+{
+	// When 1 is pressed, the input is 1, so we have to minus 1 to get the slot index we want
+	const int32 SlotIndex = FMath::RoundToInt(Value.Get<float>() - 1);
+	if (InventoryItems.IsValidIndex(SlotIndex))
+	{
+		FDataTableRowHandle SelectedItem = InventoryItems[SlotIndex];
+		OnItemSelected.Broadcast(SelectedItem, SlotIndex);
+	}
+	UE_LOG(LogInventory, Display, TEXT("Selected slot is not valid"));
 }
 
 bool UQuickInventoryComponent::AddItemToInventory(FDataTableRowHandle CollectableItemRow)
