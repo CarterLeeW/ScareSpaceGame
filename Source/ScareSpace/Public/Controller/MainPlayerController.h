@@ -71,8 +71,16 @@ public:
 	// Re-enables all input for the player controller
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	void EnablePlayerInput();
+
 	UFUNCTION(BlueprintCallable, Category = "Camera")
-	void LockCameraToLocation();
+	void LockCameraToLocation(const FVector TargetLocation);
+
+	UFUNCTION(BlueprintCallable, Category = "Camera")
+	void LockCameraToActor(AActor* TargetActor, const FVector Offset = FVector::ZeroVector);
+
+	UFUNCTION(BlueprintCallable, Category = "Camera")
+	void LockCameraToComponent(USceneComponent* TargetComponent, const FVector Offset = FVector::ZeroVector);
+
 	UFUNCTION(BlueprintCallable, Category = "Camera")
 	void ReleaseCameraLock();
 
@@ -127,10 +135,17 @@ protected:
 	virtual void SetupInputComponent() override;
 
 private:
+	void StartCameraLockTimer();
 	void UpdateCameraLock();
+	bool GetCurrentTargetLocation(FVector& OutLocation) const;
 
 	FTimerHandle CameraLockTimerHandle;
-	FVector LookAtTargetLocation;
+	
+	FVector StaticTargetLocation = FVector::ZeroVector;
+	FVector TargetOffset = FVector::ZeroVector;
+
+	TWeakObjectPtr<AActor> TargetActorPtr;
+	TWeakObjectPtr<USceneComponent> TargetComponentPtr;
 
 	UPROPERTY(EditAnywhere, Category = "Camera")
 	float LookInterpSpeed = 8.0f;

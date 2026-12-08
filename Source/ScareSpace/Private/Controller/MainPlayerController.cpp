@@ -12,6 +12,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Controller/InputConfigData.h"
 #include "Blueprint/UserWidget.h"
+#include "Kismet/KismetMathLibrary.h"
 
 void AMainPlayerController::PlayerTick(float DeltaTime)
 {
@@ -139,12 +140,50 @@ void AMainPlayerController::EnablePlayerInput()
 	}
 }
 
-void AMainPlayerController::LockCameraToLocation()
+void AMainPlayerController::LockCameraToLocation(const FVector TargetLocation)
 {
+	TargetActorPtr.Reset();
+	TargetComponentPtr.Reset();
+	TargetOffset = FVector::ZeroVector;
+	StaticTargetLocation = TargetLocation;
+
+	StartCameraLockTimer();
+}
+
+void AMainPlayerController::LockCameraToActor(AActor* TargetActor, const FVector Offset)
+{
+	if (!IsValid(TargetActor))
+	{
+		return;
+	}
+
+	TargetComponentPtr.Reset();
+	TargetActorPtr = TargetActor;
+	TargetOffset = Offset;
+
+	StartCameraLockTimer();
+}
+
+void AMainPlayerController::LockCameraToComponent(USceneComponent* TargetComponent, const FVector Offset)
+{
+	if (!IsValid(TargetComponent))
+	{
+		return;
+	}
+
+	TargetActorPtr.Reset();
+	TargetComponentPtr = TargetComponent;
+	TargetOffset = Offset;
+
+	StartCameraLockTimer();
 }
 
 void AMainPlayerController::ReleaseCameraLock()
 {
+	GetWorldTimerManager().ClearTimer(CameraLockTimerHandle);
+	TargetActorPtr.Reset();
+	TargetComponentPtr.Reset();
+	SetIgnoreLookInput(false);
 }
 
 void AMainPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -273,6 +312,65 @@ void AMainPlayerController::SetupInputComponent()
 	}
 }
 
+void AMainPlayerController::StartCameraLockTimer()
+{
+	SetIgnoreLookInput(true);
+
+	GetWorldTimerManager().SetTimer(
+		CameraLockTimerHandle,
+		this,
+		&AMainPlayerController::UpdateCameraLock,
+		CameraUpdateInterval,
+		true
+	);
+}
+
 void AMainPlayerController::UpdateCameraLock()
 {
+	FVector TargetLocation;
+	if (!GetCurrentTargetLocation(TargetLocation))
+	{
+		// Target was destroyed while locked; release camera back to player
+		ReleaseCameraLock();
+		return;
+	}
+
+	FVector CameraLocation;
+	FRotator CameraRotation;
+	GetPlayerViewPoint(CameraLocation, CameraRotation);
+
+	const float DeltaTime = GetWorld()->GetDeltaSeconds();
+	const FRotator CurrentRot = GetControlRotation();
+
+	FRotator TargetRot = UKismetMathLibrary::FindLookAtRotation(CameraLocation, TargetLocation);
+	TargetRot.Roll = 0.0f;
+
+	SetControlRotation(FMath::RInterpTo(CurrentRot, TargetRot, DeltaTime, LookInterpSpeed));
+}
+
+bool AMainPlayerController::GetCurrentTargetLocation(FVector& OutLocation) const
+{
+	// Check SceneComponent first
+	if (TargetComponentPtr.IsValid())
+	{
+		OutLocation = TargetComponentPtr->GetComponentLocation() + TargetOffset;
+		return true;
+	}
+
+	// Check Actor second
+	if (TargetActorPtr.IsValid())
+	{
+		OutLocation = TargetActorPtr->GetActorLocation() + TargetOffset;
+		return true;
+	}
+
+	// If an actor/component was set but destroyed mid-lock, fail gracefully
+	if (TargetComponentPtr.IsStale() || TargetActorPtr.IsStale())
+	{
+		return false;
+	}
+
+	// Fallback to static world coordinates
+	OutLocation = StaticTargetLocation;
+	return true;
 }
