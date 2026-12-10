@@ -207,6 +207,12 @@ void UInteractorComponent::ProcessLateralOffset(const FInputActionValue& Value)
 
 void UInteractorComponent::HandleOnItemSelected(FDataTableRowHandle SelectedItemRow, int32 Slot)
 {
+	// Stop holding the item if the player selects the same item again
+	if (ActiveHeldItemRow == SelectedItemRow)
+	{
+		StopHoldingItem();
+		return;
+	}
 	ActiveHeldItemRow = SelectedItemRow;
 	CachedActiveItemIcon = nullptr;
 	bHoldingItem = !ActiveHeldItemRow.IsNull();
