@@ -51,7 +51,10 @@ void UQuickInventoryComponent::SelectInventorySlot(const FInputActionValue& Valu
 		FDataTableRowHandle SelectedItem = InventoryItems[SlotIndex];
 		OnItemSelected.Broadcast(SelectedItem, SlotIndex);
 	}
-	UE_LOG(LogInventory, Display, TEXT("Selected slot is not valid"));
+	else
+	{
+		UE_LOG(LogInventory, Display, TEXT("Selected slot is not valid"));
+	}
 }
 
 bool UQuickInventoryComponent::AddItemToInventory(FDataTableRowHandle CollectableItemRow)
