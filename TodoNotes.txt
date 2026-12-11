@@ -4,7 +4,7 @@ Remove title from journal menu
 Add note viewing sequence for first time viewing
 Maybe add a read only note type (later)
 
-TV sequence
+DONE - TV sequence
 
 Make memento entry sound and visual effect
 
@@ -16,3 +16,6 @@ DONE - Change old man mesh
 Add dark background to dialogue so I can see
 
 If door is locked, let them grab it like you can a rotatable object
+
+Add internal dialogue for each story advancement
+Make flashlight collectable so it can be collected (or make the highlighting on the base class)
