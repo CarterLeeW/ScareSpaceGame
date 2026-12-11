@@ -14,3 +14,5 @@ Do cat stuff
 DONE - Change old man mesh
 
 Add dark background to dialogue so I can see
+
+If door is locked, let them grab it like you can a rotatable object
