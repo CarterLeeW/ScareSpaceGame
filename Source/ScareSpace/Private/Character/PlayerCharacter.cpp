@@ -16,6 +16,8 @@
 #include "Inventory/QuickInventoryComponent.h"
 #include "Journal/JournalComponent.h"
 #include "Gameplay/SimpleFlashlightComponent.h"
+#include "Components/AudioComponent.h"
+#include "Kismet/GameplayStatics.h"
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -62,4 +64,44 @@ void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	
+}
+
+void APlayerCharacter::PlayFootstepSound()
+{
+	if (!bFootstepsEnabled || !FootstepMetaSound)
+	{
+		return;
+	}
+
+	FHitResult HitResult;
+	const FVector Start = GetActorLocation();
+	const FVector End = Start - FVector(0.f, 0.f, 200.f);
+
+	FCollisionQueryParams QueryParams;
+	QueryParams.AddIgnoredActor(this);
+	QueryParams.bReturnPhysicalMaterial = true;
+
+	if (GetWorld()->LineTraceSingleByChannel(HitResult, Start, End, ECC_Visibility, QueryParams))
+	{
+		// SurfaceType_Default = 0, SurfaceType1 = 1, SurfaceType2 = 2, etc.
+		const int32 SurfaceIndex = static_cast<int32>(UGameplayStatics::GetSurfaceType(HitResult));
+
+		// Spawn paused so the parameter is set before On Play fires
+		if (UAudioComponent* AudioComp = UGameplayStatics::SpawnSoundAtLocation(
+			this,
+			FootstepMetaSound,
+			HitResult.ImpactPoint,
+			FRotator::ZeroRotator,
+			1.0f,
+			1.0f,
+			0.0f,
+			nullptr,
+			nullptr,
+			true // bAutoDestroy
+		))
+		{
+			AudioComp->SetIntParameter(FName("SurfaceIndex"), SurfaceIndex);
+			AudioComp->Play();
+		}
+	}
 }

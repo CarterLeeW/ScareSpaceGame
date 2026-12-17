@@ -72,4 +72,15 @@ protected:
 	// Simple Flashlight Component
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Flashlight")
 	TObjectPtr<USimpleFlashlightComponent> FlashlightComponent;
+
+	/* Footsteps */
+
+	UPROPERTY(EditDefaultsOnly, Category = "Footsteps")
+	bool bFootstepsEnabled = true;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Footsteps")
+	TObjectPtr<USoundBase> FootstepMetaSound;
+
+	UFUNCTION(BlueprintCallable, Category = "Footsteps")
+	void PlayFootstepSound();
 };
