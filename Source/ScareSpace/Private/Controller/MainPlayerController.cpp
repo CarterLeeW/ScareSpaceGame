@@ -140,17 +140,19 @@ void AMainPlayerController::EnablePlayerInput()
 	}
 }
 
-void AMainPlayerController::LockCameraToLocation(const FVector TargetLocation)
+void AMainPlayerController::LockCameraToLocation(const FVector TargetLocation, float InterpSpeed)
 {
 	TargetActorPtr.Reset();
 	TargetComponentPtr.Reset();
 	TargetOffset = FVector::ZeroVector;
 	StaticTargetLocation = TargetLocation;
 
+	InterpSpeed > 0.0f ? CurrentLookInterpSpeed = InterpSpeed : CurrentLookInterpSpeed = DefaultLookInterpSpeed;
+
 	StartCameraLockTimer();
 }
 
-void AMainPlayerController::LockCameraToActor(AActor* TargetActor, const FVector Offset)
+void AMainPlayerController::LockCameraToActor(AActor* TargetActor, const FVector Offset, float InterpSpeed)
 {
 	if (!IsValid(TargetActor))
 	{
@@ -161,10 +163,12 @@ void AMainPlayerController::LockCameraToActor(AActor* TargetActor, const FVector
 	TargetActorPtr = TargetActor;
 	TargetOffset = Offset;
 
+	InterpSpeed > 0.0f ? CurrentLookInterpSpeed = InterpSpeed : CurrentLookInterpSpeed = DefaultLookInterpSpeed;
+
 	StartCameraLockTimer();
 }
 
-void AMainPlayerController::LockCameraToComponent(USceneComponent* TargetComponent, const FVector Offset)
+void AMainPlayerController::LockCameraToComponent(USceneComponent* TargetComponent, const FVector Offset, float InterpSpeed)
 {
 	if (!IsValid(TargetComponent))
 	{
@@ -175,11 +179,14 @@ void AMainPlayerController::LockCameraToComponent(USceneComponent* TargetCompone
 	TargetComponentPtr = TargetComponent;
 	TargetOffset = Offset;
 
+	InterpSpeed > 0.0f ? CurrentLookInterpSpeed = InterpSpeed : CurrentLookInterpSpeed = DefaultLookInterpSpeed;
+
 	StartCameraLockTimer();
 }
 
 void AMainPlayerController::ReleaseCameraLock()
 {
+	CurrentLookInterpSpeed = DefaultLookInterpSpeed;
 	GetWorldTimerManager().ClearTimer(CameraLockTimerHandle);
 	TargetActorPtr.Reset();
 	TargetComponentPtr.Reset();
@@ -283,6 +290,8 @@ void AMainPlayerController::BeginPlay()
 		BaseWalkSpeed = PlayerCharacter->GetCharacterMovement()->MaxWalkSpeed;
 		BaseWalkSpeedCrouched = PlayerCharacter->GetCharacterMovement()->MaxWalkSpeedCrouched;
 	}
+
+	CurrentLookInterpSpeed = DefaultLookInterpSpeed;
 }
 
 void AMainPlayerController::SetupInputComponent()
@@ -345,7 +354,7 @@ void AMainPlayerController::UpdateCameraLock()
 	FRotator TargetRot = UKismetMathLibrary::FindLookAtRotation(CameraLocation, TargetLocation);
 	TargetRot.Roll = 0.0f;
 
-	SetControlRotation(FMath::RInterpTo(CurrentRot, TargetRot, DeltaTime, LookInterpSpeed));
+	SetControlRotation(FMath::RInterpTo(CurrentRot, TargetRot, DeltaTime, CurrentLookInterpSpeed));
 }
 
 bool AMainPlayerController::GetCurrentTargetLocation(FVector& OutLocation) const

@@ -73,13 +73,13 @@ public:
 	void EnablePlayerInput();
 
 	UFUNCTION(BlueprintCallable, Category = "Camera")
-	void LockCameraToLocation(const FVector TargetLocation);
+	void LockCameraToLocation(const FVector TargetLocation, float InterpSpeed = 0.0f);
 
 	UFUNCTION(BlueprintCallable, Category = "Camera")
-	void LockCameraToActor(AActor* TargetActor, const FVector Offset = FVector::ZeroVector);
+	void LockCameraToActor(AActor* TargetActor, const FVector Offset = FVector::ZeroVector, float InterpSpeed = 0.0f);
 
 	UFUNCTION(BlueprintCallable, Category = "Camera")
-	void LockCameraToComponent(USceneComponent* TargetComponent, const FVector Offset = FVector::ZeroVector);
+	void LockCameraToComponent(USceneComponent* TargetComponent, const FVector Offset = FVector::ZeroVector, float InterpSpeed = 0.0f);
 
 	UFUNCTION(BlueprintCallable, Category = "Camera")
 	void ReleaseCameraLock();
@@ -148,7 +148,8 @@ private:
 	TWeakObjectPtr<USceneComponent> TargetComponentPtr;
 
 	UPROPERTY(EditAnywhere, Category = "Camera")
-	float LookInterpSpeed = 8.0f;
+	float DefaultLookInterpSpeed = 8.0f;
+	float CurrentLookInterpSpeed = 8.0f;
 
 	UPROPERTY(EditAnywhere, Category = "Camera")
 	float CameraUpdateInterval = 0.01f;
