@@ -8,6 +8,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/PlayerController.h"
 #include "Logging/ScareSpaceLogs.h"
+#include "Kismet/GameplayStatics.h"
 
 UPivotableComponent::UPivotableComponent()
 {
@@ -334,5 +335,6 @@ void UPivotableComponent::UpdateClosedState()
 
 void UPivotableComponent::OnUnlocked()
 {
+	UGameplayStatics::PlaySoundAtLocation(this, UnlockSound, GetComponentLocation());
 	UE_LOG(LogInteraction, Display, TEXT("Unlocking cosmetics executed."));
 }

@@ -8,6 +8,7 @@
 #include "GameFramework/Pawn.h"
 #include "Logging/ScareSpaceLogs.h"
 #include "DrawDebugHelpers.h"
+#include "Kismet/GameplayStatics.h"
 
 USimplePivotableComponent::USimplePivotableComponent()
 {
@@ -89,6 +90,7 @@ bool USimplePivotableComponent::BeginInteraction(UInteractorComponent* Interacto
 
 	if (bIsLocked)
 	{
+		UGameplayStatics::PlaySoundAtLocation(this, LockedSound, GetComponentLocation());
 		UE_LOG(LogInteraction, Log, TEXT("%s is locked - rejecting interaction from %s"), *GetOwner()->GetName(), *Interactor->GetOwner()->GetName());
 		return false;
 	}
@@ -138,6 +140,7 @@ bool USimplePivotableComponent::BeginInteraction(UInteractorComponent* Interacto
 	bIsAnimatingProgrammatically = false;
 
 	AddPivotingMappingContext(Interactor);
+	UGameplayStatics::PlaySoundAtLocation(this, OpenSound, GetComponentLocation());
 	return true;
 }
 
@@ -148,6 +151,10 @@ void USimplePivotableComponent::EndInteraction(UInteractorComponent* Interactor)
 	bIsGrabbed = false;
 	RemovePivotingMappingContext(Interactor);
 	UpdateClosedState();
+	if (bIsAtRest)
+	{
+		UGameplayStatics::PlaySoundAtLocation(this, CloseSound, GetComponentLocation());
+	}
 }
 
 bool USimplePivotableComponent::TryInteractWithItem(const FDataTableRowHandle& CollectableItemRow, UInteractorComponent* Interactor)
@@ -181,6 +188,7 @@ bool USimplePivotableComponent::TryInteractWithItem(const FDataTableRowHandle& C
 
 void USimplePivotableComponent::OnUnlocked()
 {
+	UGameplayStatics::PlaySoundAtLocation(this, UnlockSound, GetComponentLocation());
 	OnSimplePivotableLockStateChanged.Broadcast(bIsLocked);
 	// Do cosmetic stuff here
 }

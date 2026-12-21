@@ -75,6 +75,17 @@ protected:
 	void UpdateClosedState();
 	void OnUnlocked();
 
+	/* Cosmetics */
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pivotable|Cosmetics")
+	TObjectPtr<USoundBase> LockedSound;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pivotable|Cosmetics")
+	TObjectPtr<USoundBase> UnlockSound;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pivotable|Cosmetics")
+	TObjectPtr<USoundBase> OpenSound;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pivotable|Cosmetics")
+	TObjectPtr<USoundBase> CloseSound;
+
 private:
 	float TargetHoldLength = 0.0f;
 	float TargetSideLength = 0.0f;

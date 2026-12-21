@@ -57,6 +57,17 @@ public:
 	UPROPERTY(BlueprintReadOnly, Category = "Interaction|Pivotable")
 	bool bIsGrabbed = false;
 
+	/* Cosmetics */
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pivotable|Cosmetics")
+	TObjectPtr<USoundBase> LockedSound;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pivotable|Cosmetics")
+	TObjectPtr<USoundBase> UnlockSound;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pivotable|Cosmetics")
+	TObjectPtr<USoundBase> OpenSound;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pivotable|Cosmetics")
+	TObjectPtr<USoundBase> CloseSound;
+
 protected:
 	UPROPERTY(EditAnywhere, Category = "Setup")
 	FName PivotableParentMeshName = "PivotableMesh";
