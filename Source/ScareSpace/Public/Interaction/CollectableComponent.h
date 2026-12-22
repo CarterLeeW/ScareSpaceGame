@@ -43,6 +43,9 @@ protected:
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<UMeshComponent>> CachedMeshes;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cosmetics")
+	TObjectPtr<USoundBase> CollectionSound;
+
 private:
 	UPROPERTY(EditAnywhere, Category = "Collectable")
 	FDataTableRowHandle CollectableItemRow;

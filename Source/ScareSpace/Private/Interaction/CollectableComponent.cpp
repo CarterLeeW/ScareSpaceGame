@@ -7,6 +7,7 @@
 #include "Journal/JournalComponent.h"
 #include "Logging/ScareSpaceLogs.h"
 #include "Components/SphereComponent.h"
+#include "Kismet/GameplayStatics.h"
 
 UCollectableComponent::UCollectableComponent()
 {
@@ -40,6 +41,7 @@ bool UCollectableComponent::BeginInteraction(UInteractorComponent* Interactor)
 
 	if (bSuccessfullyCollected)
 	{
+		UGameplayStatics::PlaySound2D(this, CollectionSound);
 		GetOwner()->Destroy();
 		return true;
 	}

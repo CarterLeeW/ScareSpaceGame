@@ -8,12 +8,16 @@
 #include "GameFramework/Pawn.h"
 #include "Logging/ScareSpaceLogs.h"
 #include "DrawDebugHelpers.h"
-#include "Kismet/GameplayStatics.h"
+#include "Components/AudioComponent.h"
 
 USimplePivotableComponent::USimplePivotableComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
 	PrimaryComponentTick.SetTickFunctionEnable(true);
+
+	AudioComponent = CreateDefaultSubobject<UAudioComponent>(TEXT("AudioComponent"));
+	AudioComponent->SetupAttachment(this);
+	AudioComponent->bAutoActivate = false;
 }
 
 void USimplePivotableComponent::BeginPlay()
@@ -90,7 +94,7 @@ bool USimplePivotableComponent::BeginInteraction(UInteractorComponent* Interacto
 
 	if (bIsLocked)
 	{
-		UGameplayStatics::PlaySoundAtLocation(this, LockedSound, GetComponentLocation());
+		PlaySound(LockedSound);
 		UE_LOG(LogInteraction, Log, TEXT("%s is locked - rejecting interaction from %s"), *GetOwner()->GetName(), *Interactor->GetOwner()->GetName());
 		return false;
 	}
@@ -140,7 +144,10 @@ bool USimplePivotableComponent::BeginInteraction(UInteractorComponent* Interacto
 	bIsAnimatingProgrammatically = false;
 
 	AddPivotingMappingContext(Interactor);
-	UGameplayStatics::PlaySoundAtLocation(this, OpenSound, GetComponentLocation());
+	if (bIsAtRest)
+	{
+		PlaySound(OpenSound);
+	}
 	return true;
 }
 
@@ -153,7 +160,7 @@ void USimplePivotableComponent::EndInteraction(UInteractorComponent* Interactor)
 	UpdateClosedState();
 	if (bIsAtRest)
 	{
-		UGameplayStatics::PlaySoundAtLocation(this, CloseSound, GetComponentLocation());
+		PlaySound(CloseSound);
 	}
 }
 
@@ -188,9 +195,18 @@ bool USimplePivotableComponent::TryInteractWithItem(const FDataTableRowHandle& C
 
 void USimplePivotableComponent::OnUnlocked()
 {
-	UGameplayStatics::PlaySoundAtLocation(this, UnlockSound, GetComponentLocation());
+	PlaySound(UnlockSound);
 	OnSimplePivotableLockStateChanged.Broadcast(bIsLocked);
 	// Do cosmetic stuff here
+}
+
+void USimplePivotableComponent::PlaySound(USoundBase* SoundToPlay)
+{
+	if (SoundToPlay && AudioComponent)
+	{
+		AudioComponent->SetSound(SoundToPlay);
+		AudioComponent->Play();
+	}
 }
 
 void USimplePivotableComponent::ProcessInputDelta(FVector2D InputDelta, UInteractorComponent* Interactor)

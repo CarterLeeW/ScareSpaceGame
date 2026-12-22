@@ -59,23 +59,26 @@ public:
 
 	/* Cosmetics */
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pivotable|Cosmetics")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cosmetics")
 	TObjectPtr<USoundBase> LockedSound;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pivotable|Cosmetics")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cosmetics")
 	TObjectPtr<USoundBase> UnlockSound;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pivotable|Cosmetics")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cosmetics")
 	TObjectPtr<USoundBase> OpenSound;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pivotable|Cosmetics")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cosmetics")
 	TObjectPtr<USoundBase> CloseSound;
 
 protected:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Cosmetics")
+	TObjectPtr<UAudioComponent> AudioComponent;
+
 	UPROPERTY(EditAnywhere, Category = "Setup")
 	FName PivotableParentMeshName = "PivotableMesh";
 
 	UPROPERTY(EditAnywhere, Category = "Setup")
 	float MaxOpenAngle = 90.0f;
 
-	// Affects which way the door swings
+	// Affects which way door swings
 	UPROPERTY(EditAnywhere, Category = "Setup")
 	bool bReverseDirection = false;
 
@@ -108,6 +111,9 @@ protected:
 
 	// Event for cosmetics
 	void OnUnlocked();
+
+	UFUNCTION(BlueprintCallable)
+	void PlaySound(USoundBase* SoundToPlay);
 
 private:
 	UPROPERTY()
