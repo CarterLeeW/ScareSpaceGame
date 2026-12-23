@@ -140,7 +140,7 @@ void AMainPlayerController::EnablePlayerInput()
 	}
 }
 
-void AMainPlayerController::LockCameraToLocation(const FVector TargetLocation, float InterpSpeed)
+void AMainPlayerController::LockCameraToLocation(const FVector TargetLocation, bool bAutoStop, float Duration, float InterpSpeed)
 {
 	TargetActorPtr.Reset();
 	TargetComponentPtr.Reset();
@@ -149,10 +149,10 @@ void AMainPlayerController::LockCameraToLocation(const FVector TargetLocation, f
 
 	InterpSpeed > 0.0f ? CurrentLookInterpSpeed = InterpSpeed : CurrentLookInterpSpeed = DefaultLookInterpSpeed;
 
-	StartCameraLockTimer();
+	StartCameraLockTimer(bAutoStop, Duration);
 }
 
-void AMainPlayerController::LockCameraToActor(AActor* TargetActor, const FVector Offset, float InterpSpeed)
+void AMainPlayerController::LockCameraToActor(AActor* TargetActor, bool bAutoStop, float Duration, const FVector Offset, float InterpSpeed)
 {
 	if (!IsValid(TargetActor))
 	{
@@ -165,10 +165,10 @@ void AMainPlayerController::LockCameraToActor(AActor* TargetActor, const FVector
 
 	InterpSpeed > 0.0f ? CurrentLookInterpSpeed = InterpSpeed : CurrentLookInterpSpeed = DefaultLookInterpSpeed;
 
-	StartCameraLockTimer();
+	StartCameraLockTimer(bAutoStop, Duration);
 }
 
-void AMainPlayerController::LockCameraToComponent(USceneComponent* TargetComponent, const FVector Offset, float InterpSpeed)
+void AMainPlayerController::LockCameraToComponent(USceneComponent* TargetComponent, bool bAutoStop, float Duration, const FVector Offset, float InterpSpeed)
 {
 	if (!IsValid(TargetComponent))
 	{
@@ -181,13 +181,14 @@ void AMainPlayerController::LockCameraToComponent(USceneComponent* TargetCompone
 
 	InterpSpeed > 0.0f ? CurrentLookInterpSpeed = InterpSpeed : CurrentLookInterpSpeed = DefaultLookInterpSpeed;
 
-	StartCameraLockTimer();
+	StartCameraLockTimer(bAutoStop, Duration);
 }
 
 void AMainPlayerController::ReleaseCameraLock()
 {
 	CurrentLookInterpSpeed = DefaultLookInterpSpeed;
 	GetWorldTimerManager().ClearTimer(CameraLockTimerHandle);
+	GetWorldTimerManager().ClearTimer(CameraLockReleaseTimerHandle);
 	TargetActorPtr.Reset();
 	TargetComponentPtr.Reset();
 	SetIgnoreLookInput(false);
@@ -196,6 +197,7 @@ void AMainPlayerController::ReleaseCameraLock()
 void AMainPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	GetWorldTimerManager().ClearTimer(CameraLockTimerHandle);
+	GetWorldTimerManager().ClearTimer(CameraLockReleaseTimerHandle);
 	Super::EndPlay(EndPlayReason);
 }
 
@@ -321,7 +323,7 @@ void AMainPlayerController::SetupInputComponent()
 	}
 }
 
-void AMainPlayerController::StartCameraLockTimer()
+void AMainPlayerController::StartCameraLockTimer(bool bAutoStop, float Duration)
 {
 	SetIgnoreLookInput(true);
 
@@ -332,6 +334,27 @@ void AMainPlayerController::StartCameraLockTimer()
 		CameraUpdateInterval,
 		true
 	);
+	GetWorldTimerManager().ClearTimer(CameraLockReleaseTimerHandle);
+	if (bAutoStop)
+	{
+		GetWorldTimerManager().SetTimer(
+			CameraLockReleaseTimerHandle,
+			this,
+			&AMainPlayerController::ReleaseCameraLock,
+			Duration,
+			false
+		);
+	}
+	//else // watchdog timer to prevent lock from being stuck on if the user forgets to call ReleaseCameraLock()
+	//{
+	//	GetWorldTimerManager().SetTimer(
+	//		CameraLockReleaseTimerHandle,
+	//		this,
+	//		&AMainPlayerController::ReleaseCameraLock,
+	//		120.0f,
+	//		false
+	//	);
+	//}
 }
 
 void AMainPlayerController::UpdateCameraLock()

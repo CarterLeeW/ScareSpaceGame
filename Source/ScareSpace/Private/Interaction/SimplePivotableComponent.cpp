@@ -79,6 +79,10 @@ void USimplePivotableComponent::TickComponent(float DeltaTime, ELevelTick TickTy
 			CurrentPivotAngle = TargetPivotAngle;
 			ApplyRotation(CurrentPivotAngle);
 			bIsAnimatingProgrammatically = false;
+			if (bIsAtRest)
+			{
+				PlaySound(CloseSound);
+			}
 		}
 
 		UpdateClosedState();
@@ -240,7 +244,10 @@ void USimplePivotableComponent::OpenPivotableProgrammatically(float TargetAngle,
 	{
 		return;
 	}
-
+	if (bIsAtRest)
+	{
+		PlaySound(OpenSound);
+	}
 	bIsLocked = false;
 	bIsGrabbed = false;
 	bIsAnimatingProgrammatically = true;

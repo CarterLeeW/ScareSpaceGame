@@ -73,13 +73,13 @@ public:
 	void EnablePlayerInput();
 
 	UFUNCTION(BlueprintCallable, Category = "Camera")
-	void LockCameraToLocation(const FVector TargetLocation, float InterpSpeed = 0.0f);
+	void LockCameraToLocation(const FVector TargetLocation, bool bAutoStop = true, float Duration = 60.0f, float InterpSpeed = 0.0f);
 
 	UFUNCTION(BlueprintCallable, Category = "Camera")
-	void LockCameraToActor(AActor* TargetActor, const FVector Offset = FVector::ZeroVector, float InterpSpeed = 0.0f);
+	void LockCameraToActor(AActor* TargetActor, bool bAutoStop = true, float Duration = 60.0f, const FVector Offset = FVector::ZeroVector, float InterpSpeed = 0.0f);
 
 	UFUNCTION(BlueprintCallable, Category = "Camera")
-	void LockCameraToComponent(USceneComponent* TargetComponent, const FVector Offset = FVector::ZeroVector, float InterpSpeed = 0.0f);
+	void LockCameraToComponent(USceneComponent* TargetComponent, bool bAutoStop = true, float Duration = 60.0f, const FVector Offset = FVector::ZeroVector, float InterpSpeed = 0.0f);
 
 	UFUNCTION(BlueprintCallable, Category = "Camera")
 	void ReleaseCameraLock();
@@ -135,11 +135,12 @@ protected:
 	virtual void SetupInputComponent() override;
 
 private:
-	void StartCameraLockTimer();
+	void StartCameraLockTimer(bool bAutoStop, float Duration);
 	void UpdateCameraLock();
 	bool GetCurrentTargetLocation(FVector& OutLocation) const;
 
 	FTimerHandle CameraLockTimerHandle;
+	FTimerHandle CameraLockReleaseTimerHandle;
 	
 	FVector StaticTargetLocation = FVector::ZeroVector;
 	FVector TargetOffset = FVector::ZeroVector;
