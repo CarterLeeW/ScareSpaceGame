@@ -36,6 +36,7 @@ bool UCollectableComponent::BeginInteraction(UInteractorComponent* Interactor)
 		if (UJournalComponent* JournalComp = Interactor->GetJournalComponent())
 		{
 			bSuccessfullyCollected = JournalComp->AddItemToJournal(CollectableItemRow);
+			JournalComp->ReadNote(CollectableItemRow);
 		}
 	}
 

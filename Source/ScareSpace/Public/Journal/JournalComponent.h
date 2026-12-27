@@ -9,6 +9,7 @@
 class UInputMappingContext;
 class UInputAction;
 class UUserWidget;
+class UNoteReaderWidget;
 class AMainPlayerController;
 
 // Define the event signature. It will send the complete set of item names.
@@ -51,6 +52,8 @@ public:
 	bool ClearMementosFromJournal();
 	UFUNCTION()
 	void HandleJournalEntryRemoveRequested(FDataTableRowHandle CollectableItemRow);
+	UFUNCTION()
+	void ReadNote(FDataTableRowHandle ReadableItemRow);
 
 	UPROPERTY(BlueprintAssignable, Category = "Journal|Events")
 	FOnJournalUpdatedSignature OnJournalUpdated;
@@ -66,11 +69,21 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Journal")
 	TObjectPtr<UDataTable> JournalItemDatabase;
 
+	/* UI Widgets */
+
 	UPROPERTY(EditDefaultsOnly, Category = "UI")
 	TSubclassOf<UUserWidget> JournalWidgetClass;
 
 	UPROPERTY()
 	TObjectPtr<UUserWidget> JournalWidgetInstance;
+
+	UPROPERTY(EditDefaultsOnly, Category = "UI")
+	TSubclassOf<UNoteReaderWidget> NoteReaderWidgetClass;
+
+	UPROPERTY()
+	TObjectPtr<UNoteReaderWidget> NoteReaderWidgetInstance;
+
+	/* End UI Widgets */
 
 	UPROPERTY(BlueprintReadOnly, Category = "Journal")
 	bool bIsJournalOpen = false;

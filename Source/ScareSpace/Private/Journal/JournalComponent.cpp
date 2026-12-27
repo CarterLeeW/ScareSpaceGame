@@ -9,6 +9,7 @@
 #include "Logging/ScareSpaceLogs.h"
 #include "Blueprint/UserWidget.h"
 #include "ItemStructs.h"
+#include "UI/NoteReaderWidget.h"
 #include "Core/LinearStoryProgressionSubsystem.h"
 
 
@@ -152,6 +153,22 @@ void UJournalComponent::HandleJournalEntryRemoveRequested(FDataTableRowHandle Co
 	{
 		UE_LOG(LogJournal, Warning, TEXT("Failed to remove %s to journal via subsystem request"), *CollectableItemRow.RowName.ToString());
 	}
+}
+
+void UJournalComponent::ReadNote(FDataTableRowHandle ReadableItemRow)
+{
+	NoteReaderWidgetInstance = CreateWidget<UNoteReaderWidget>(GetWorld(), NoteReaderWidgetClass);
+
+	if (FItemDataJournal* NoteItem = ReadableItemRow.GetRow<FItemDataJournal>(TEXT("JournalComponent read note")))
+	{
+		NoteReaderWidgetInstance->DisplayText = NoteItem->ItemTextContent;
+		NoteReaderWidgetInstance->BackgroundTexture = NoteItem->ItemBackground;
+	}
+
+	NoteReaderWidgetInstance->SetIsFocusable(true);
+	NoteReaderWidgetInstance->AddToViewport();
+	// Tell Controller to use UI input mode
+	ThisController->SetMenuState(true, NoteReaderWidgetInstance);
 }
 
 void UJournalComponent::BeginPlay()
