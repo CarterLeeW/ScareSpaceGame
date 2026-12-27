@@ -51,13 +51,13 @@ struct FItemDataJournal : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item Identity")
 	EJournalItemType JournalItemSubtype;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item Function")
+	bool bCollect = false;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item Cosmetic", meta = (MultiLine = true))
 	FText ItemTextContent;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item Cosmetic")
 	TObjectPtr<UTexture2D> ItemBackground;
-
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item Cosmetic")
-	TObjectPtr<UTexture2D> ItemIcon;
 
 };

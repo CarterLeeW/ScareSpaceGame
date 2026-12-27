@@ -22,3 +22,5 @@ Make flashlight collectable so it can be collected (or make the highlighting on 
 
 Can get advanced with the interaction volume (which is good mostly for item interactable when placing an object
 Related - new trace channel for interaction that defaults to true?
+
+Create a component that works with just reading a note. Maybe separate mementos and journal items.
