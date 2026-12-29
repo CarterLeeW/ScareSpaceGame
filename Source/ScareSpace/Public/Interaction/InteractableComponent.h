@@ -8,6 +8,7 @@
 #include "InteractableComponent.generated.h"
 
 class UInteractorComponent;
+class USphereComponent;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnInteractionBegins, UInteractorComponent*, Interactor);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnInteractionEnds, UInteractorComponent*, Interactor);
@@ -58,9 +59,40 @@ public:
 	uint8 InteractionCounter = 0;
 
 protected:
+	virtual void BeginPlay() override;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Interaction|Lock/Item")
 	FDataTableRowHandle InteractableItem;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction|Lock/Item")
 	bool bCanAcceptItem = true;
+
+	/* Outline */
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Outline")
+	bool bGenerateOutline = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Outline")
+	float OutlineRadius = 200.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Outline")
+	TObjectPtr<UMaterialInstance> OutlineMaterial;
+
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UMeshComponent>> CachedMeshes;
+
+private:
+	/* Outline */
+
+	UPROPERTY(Transient)
+	TObjectPtr<USphereComponent> RangeSphere;
+
+	UFUNCTION()
+	void OnRangeBeginOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+
+	UFUNCTION()
+	void OnRangeEndOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
+
+	void CacheOwnerMeshes();
+	void SetOutlineEnabled(bool bEnabled);
 };

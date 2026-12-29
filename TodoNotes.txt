@@ -24,3 +24,5 @@ Can get advanced with the interaction volume (which is good mostly for item inte
 Related - new trace channel for interaction that defaults to true?
 
 Create a component that works with just reading a note. Maybe separate mementos and journal items.
+
+Outline on interactables should be a component that can be added dynamically if outline is desired to save effort
