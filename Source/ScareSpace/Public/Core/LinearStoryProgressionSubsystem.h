@@ -22,12 +22,9 @@ enum class EStoryPhase : uint8
     AnswerPhone1,
     FindCabinetKey,
     RetrieveGrimoire,
-    AnswerPhone2,
-    // graveyard scene?
     UnlockSubBasementDoor,
-    FleeMonster,
-    ExplorePrison,
-
+    CompleteRitual,
+    Die,
     // Required for bounds checking during save/load
     MAX
 };
