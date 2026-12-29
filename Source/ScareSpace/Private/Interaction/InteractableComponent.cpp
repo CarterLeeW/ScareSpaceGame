@@ -49,7 +49,7 @@ void UInteractableComponent::OnThrow(UInteractorComponent* Interactor)
 
 bool UInteractableComponent::QuickValidateItemInteraction(const FDataTableRowHandle& CollectableItemRow) const
 {
-	if (!bCanAcceptItem || InteractableItem.IsNull())
+	if (!bCanAcceptItem || !bCanInteract || InteractableItem.IsNull())
 	{
 		return false;
 	}
@@ -58,7 +58,7 @@ bool UInteractableComponent::QuickValidateItemInteraction(const FDataTableRowHan
 
 bool UInteractableComponent::TryInteractWithItem(const FDataTableRowHandle& CollectableItemRow, UInteractorComponent* Interactor)
 {
-	if (!bCanAcceptItem)
+	if (!bCanAcceptItem || !bCanInteract)
 	{
 		return false;
 	}

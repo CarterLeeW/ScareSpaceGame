@@ -134,7 +134,8 @@ bool UJournalComponent::ClearMementosFromJournal()
 			}
 		}
 	}
-	return false;
+	OnJournalUpdated.Broadcast(JournalItems);
+	return true;
 }
 
 void UJournalComponent::HandleJournalEntryRemoveRequested(FDataTableRowHandle CollectableItemRow)
@@ -147,11 +148,11 @@ void UJournalComponent::HandleJournalEntryRemoveRequested(FDataTableRowHandle Co
 	}
 	if (RemoveItemFromJournal(CollectableItemRow))
 	{
-		UE_LOG(LogJournal, Log, TEXT("Removed %s to journal via subsystem request"), *CollectableItemRow.RowName.ToString());
+		UE_LOG(LogJournal, Log, TEXT("Removed %s from journal via subsystem request"), *CollectableItemRow.RowName.ToString());
 	}
 	else
 	{
-		UE_LOG(LogJournal, Warning, TEXT("Failed to remove %s to journal via subsystem request"), *CollectableItemRow.RowName.ToString());
+		UE_LOG(LogJournal, Warning, TEXT("Failed to remove %s from journal via subsystem request"), *CollectableItemRow.RowName.ToString());
 	}
 }
 
@@ -169,6 +170,16 @@ void UJournalComponent::ReadNote(FDataTableRowHandle ReadableItemRow)
 	NoteReaderWidgetInstance->AddToViewport();
 	// Tell Controller to use UI input mode
 	ThisController->SetMenuState(true, NoteReaderWidgetInstance);
+}
+
+void UJournalComponent::CloseNoteReader()
+{
+	if (NoteReaderWidgetInstance)
+	{
+		NoteReaderWidgetInstance->RemoveFromViewport();
+		NoteReaderWidgetInstance = nullptr;
+		ThisController->SetMenuState(false, nullptr);
+	}
 }
 
 void UJournalComponent::BeginPlay()

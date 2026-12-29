@@ -54,6 +54,8 @@ public:
 	void HandleJournalEntryRemoveRequested(FDataTableRowHandle CollectableItemRow);
 	UFUNCTION()
 	void ReadNote(FDataTableRowHandle ReadableItemRow);
+	UFUNCTION(BlueprintCallable, Category = "Journal")
+	void CloseNoteReader();
 
 	UPROPERTY(BlueprintAssignable, Category = "Journal|Events")
 	FOnJournalUpdatedSignature OnJournalUpdated;

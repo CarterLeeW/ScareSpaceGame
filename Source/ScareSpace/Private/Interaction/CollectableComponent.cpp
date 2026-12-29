@@ -29,22 +29,27 @@ bool UCollectableComponent::BeginInteraction(UInteractorComponent* Interactor)
 		if (UQuickInventoryComponent* InventoryComp = Interactor->GetQuickInventoryComponent())
 		{
 			bSuccessfullyCollected = InventoryComp->AddItemToInventory(CollectableItemRow);
+			if (bSuccessfullyCollected)
+			{
+				UGameplayStatics::PlaySound2D(this, CollectionSound);
+				GetOwner()->Destroy();
+				return true;
+			}
 		}
 	}
 	else if (CollectableType == ECollectableType::Journal)
 	{
 		if (UJournalComponent* JournalComp = Interactor->GetJournalComponent())
 		{
+			UGameplayStatics::PlaySound2D(this, CollectionSound);
 			bSuccessfullyCollected = JournalComp->AddItemToJournal(CollectableItemRow);
 			JournalComp->ReadNote(CollectableItemRow);
+			if (CollectableItemRow.GetRow<FItemDataJournal>(TEXT("CollectableComponent add item to journal"))->bCollect && bSuccessfullyCollected)
+			{
+				GetOwner()->Destroy();
+			}
+			return true;
 		}
-	}
-
-	if (bSuccessfullyCollected)
-	{
-		UGameplayStatics::PlaySound2D(this, CollectionSound);
-		GetOwner()->Destroy();
-		return true;
 	}
 
 	return false;
